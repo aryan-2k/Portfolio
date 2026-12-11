@@ -1008,7 +1008,7 @@ function fillDots(p){
 const statIO=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;statIO.disconnect();
  if(reduce){fillDots(1);return}
  stats.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.d||0),s=b.dataset.s,t0=performance.now(),mp=b.hasAttribute('data-map');
-  b.style.setProperty('--p',0);if(mp)fillDots(0);const step=t=>{const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);b.textContent=fmt(n*e,d)+s;b.style.setProperty('--p',e.toFixed(3));if(mp)fillDots(e>=.999?1:e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})})},{threshold:.4});
+  b.style.setProperty('--p',0);if(mp)fillDots(0);const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1400)),e=1-Math.pow(1-p,3);b.textContent=fmt(n*e,d)+s;b.style.setProperty('--p',e.toFixed(3));if(mp)fillDots(e>=.999?1:e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})})},{threshold:.4});
 statIO.observe(stats);
 addEventListener('load',()=>setTimeout(()=>{try{buildDots()}catch(e){}},300));
 
@@ -1071,7 +1071,7 @@ addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-inn
  }
  const ez=q=>q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
  function step(t){
-  anim=0;const q=Math.min(1,(t-t0)/900),e=ez(q);
+  anim=0;const q=Math.max(0,Math.min(1,(t-t0)/900)),e=ez(q);
   let dr=view.rot[0]-from.rot[0];if(dr>180)dr-=360;if(dr<-180)dr+=360;
   cur={rot:[from.rot[0]+dr*e,from.rot[1]+(view.rot[1]-from.rot[1])*e],z:from.z+(view.z-from.z)*e,g:view.g,pl:view.pl,pc:view.pc};
   draw();if(q<1)anim=requestAnimationFrame(step);
