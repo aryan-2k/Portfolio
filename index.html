@@ -354,6 +354,70 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 .wl:hover::after{transform:translate(-10px,-8px) rotate(-5deg)}
 .contact .btn.ghost:hover{color:#eef3ea;border-color:#ffb340}
 }
+/* v9 launch polish */
+:root{--max:1440px}
+.band{padding:clamp(48px,6vw,88px) 0}
+.shead{display:grid;gap:12px 48px}
+@media(min-width:901px){.shead{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end}.shead .lead{margin:0 0 6px;justify-self:end;max-width:46ch}}
+@media(min-width:901px){.about{align-items:stretch}.about>div:last-child{display:flex;flex-direction:column}.stats{flex:1;grid-auto-rows:1fr}}
+.stat{display:flex;flex-direction:column}
+.stat{justify-content:center}
+.prog{display:none!important}
+.row{container-type:inline-size;margin-top:clamp(28px,3.4vw,44px)}
+.card{flex:0 0 calc((100cqw - 54px)/4)}
+.card.big{flex-basis:calc((100cqw - 54px)/2 + 18px)}
+.card.big .ph{height:calc((100cqw - 54px)/4*10/16)}
+@container (max-width:1000px){.card{flex-basis:calc((100cqw - 36px)/3)}.card.big{flex-basis:calc((100cqw - 36px)/3*2 + 18px)}.card.big .ph{height:calc((100cqw - 36px)/3*10/16)}}
+@container (max-width:700px){.card{flex-basis:calc((100cqw - 18px)/2)}.card.big{flex-basis:calc(100cqw)}.card.big .ph{height:calc((100cqw - 18px)/2*10/16)}}
+@container (max-width:520px){.card,.card.big{flex-basis:calc((100cqw - 18px)/1.2)}.card.big .ph{aspect-ratio:16/10;height:auto}}
+.aq{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:26px}
+.aq .ask{flex:1 1 380px;margin:0;max-width:none}
+.aq .seg{flex:0 1 480px;margin:0}
+@media(min-width:901px){.dgrid{align-items:stretch;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(min-width:901px){.xp>div:first-child{position:sticky;top:96px;align-self:start}}
+/* v9 mobile */
+.pop:focus:not(:focus-visible){outline:none}
+.tickwrap{-webkit-mask-image:none;mask-image:none;position:relative}
+.tickrow{position:relative}
+.tickwrap::before,.tickwrap::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:7%;pointer-events:none}
+.tickwrap::before{left:0;background:linear-gradient(90deg,var(--dark),transparent)}
+.tickwrap::after{right:0;background:linear-gradient(270deg,var(--dark),transparent)}
+.tick{animation-duration:60s;will-change:transform}
+.terra{inset:-20vh 0}
+@media(max-width:1700px){.mini svg{width:96px;height:96px}}
+@media(max-width:900px){
+ .globe{height:clamp(260px,62vw,420px)}
+ .regions{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;margin:-58px 0 0;padding:4px 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .regions::-webkit-scrollbar{display:none}
+ .regions>*{flex:none}
+ .hint{top:calc(clamp(260px,62vw,420px) - 104px)}
+ .hwrap{padding-block:16px 28px}
+}
+@media(max-width:600px){
+ .ctr{display:none}
+ .legend{padding:20px}
+ .pop{max-height:62%;padding:12px 12px 4px}
+ .pop.hasph{max-height:62%}
+ .pop.hasph{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:12px;align-content:start}
+ .pop.hasph>*{grid-column:1/-1}
+ .pop.hasph .pfig{grid-column:1;grid-row:1/span 2;margin:0;align-self:start}
+ .pop.hasph .pfig img{width:64px;height:64px;max-height:64px;aspect-ratio:1;border-radius:6px}
+ .pop.hasph .pfig figcaption{display:none}
+ .pop.hasph .pname{grid-column:2;grid-row:1;padding-right:44px;align-self:end}
+ .pop.hasph .preg{grid-column:2;grid-row:2;align-self:start}
+ .pop.hasph .pclose{top:4px;right:4px}
+ .pname{font-size:18px}
+ .pcount{display:none}
+ .plist{margin-top:6px;gap:0}
+ .aq{margin-top:18px}
+ .pnl h3{font-size:22px}
+ .pnl p{font-size:16px;line-height:1.55}
+ .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+ .chips button{width:100%;min-height:44px;font-size:13px;padding:6px 10px 6px 6px}
+ .ai{min-height:0;gap:8px}
+ .aitext{font-size:17px}
+ .dgrid{gap:12px;margin-top:14px}
+}
 </style>
 </head>
 <body>
@@ -424,7 +488,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 
 <section class="band work" id="work">
  <div class="wrap">
-  <div><h2>Selected work</h2><p class="lead">A slice of what I've published on WorldAtlas, grouped by topic. Scroll each row sideways for more.</p></div>
+  <div class="shead"><h2>Selected work</h2><p class="lead">A slice of what I've published on WorldAtlas, grouped by topic. Scroll each row sideways for more.</p></div>
   <div id="rows"></div>
   <p class="more"><a class="btn ghost" href="https://www.worldatlas.com/contributor/aryan-singh">See all my WorldAtlas articles</a></p>
  </div>
@@ -432,11 +496,13 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 
 <section class="band aeo" id="aeo">
  <div class="wrap">
-  <div><h2>Writing that answer engines can quote</h2><p class="lead">A small illustration of how I shape a section so search and AI answers can lift it cleanly.</p></div>
+  <div class="shead"><h2>Writing that answer engines can quote</h2><p class="lead">A small illustration of how I shape a section so search and AI answers can lift it cleanly.</p></div>
+  <div class="aq">
   <p class="ask"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span><span class="sr">Sample question: </span>What is the least populated country in Europe?</span></p>
   <div class="seg" id="aeoSeg" role="tablist" aria-label="Writing style" data-on="0"><i class="segp" aria-hidden="true"></i>
    <button type="button" role="tab" id="aeoTa" aria-selected="true" aria-controls="aeoPa" tabindex="0">Written for clicks</button>
    <button type="button" role="tab" id="aeoTb" aria-selected="false" aria-controls="aeoPb" tabindex="-1">Written to be the answer</button>
+  </div>
   </div>
   <div class="dgrid">
    <div class="panels">
@@ -468,7 +534,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 
 <section class="band" id="brands">
  <div class="wrap">
-  <div><h2>Brands I've built and marketed</h2><p class="lead">Outside publishing, I've run marketing for consumer brands from the ground up.</p></div>
+  <div class="shead"><h2>Brands I've built and marketed</h2><p class="lead">Outside publishing, I've run marketing for consumer brands from the ground up.</p></div>
   <div class="brands">
    <a class="brandc hdc" href="https://www.instagram.com/hotdogcentral.in/"><h3>Hot Dog Central</h3><span class="r">My own brand, 2020 to 2021</span><p>A cloud-kitchen food brand I started and ran. I handled marketing, content, packaging, supply and sales, online and on the ground.</p><span class="go">See it on Instagram</span></a>
    <a class="brandc wl" href="https://www.instagram.com/we.lokal/"><h3>We Lokal</h3><span class="r">Marketing support</span><p>A community-led Indian sneaker brand built around events and meets. I helped with its marketing and content.</p><span class="go">See it on Instagram</span></a>
@@ -928,8 +994,10 @@ tpb.addEventListener('click',()=>{const p=tk.classList.toggle('paused');tpb.setA
 
 /* ticker */
 const tick=document.getElementById('tick');
-const ts=TITLES.slice(0,120).map(t=>`<span>${esc(t)}</span>`).join('');
+const pool=TITLES.slice(0,120);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+const ts=pool.slice(0,14).map(t=>`<span>${esc(t)}</span>`).join('');
 tick.innerHTML=ts+ts;
+requestAnimationFrame(()=>{tick.style.animationDuration=Math.max(30,Math.round(tick.scrollWidth/2/70))+'s'});
 
 /* work rows */
 const CATS=[
@@ -982,7 +1050,7 @@ rows.querySelectorAll('.row').forEach(r=>{
  const upd=()=>{pv.disabled=tr.scrollLeft<8;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8;
   const over=tr.scrollWidth>tr.clientWidth+2;pg.hidden=!over;
   if(over)fill.style.clipPath=`inset(0 ${(100-(tr.scrollLeft+tr.clientWidth)/tr.scrollWidth*100).toFixed(1)}% 0 0)`};
- const go=d=>tr.scrollBy({left:d*tr.clientWidth*.85,behavior:reduce?'auto':'smooth'});
+ const go=d=>tr.scrollBy({left:d*(tr.clientWidth+6),behavior:reduce?'auto':'smooth'});
  pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
  tr.addEventListener('scroll',upd,{passive:true});
  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
