@@ -134,7 +134,7 @@ a{color:var(--water)}
 .tick{display:inline-flex;gap:0;padding:14px 0;animation:tick 260s linear infinite;font-size:15px}
 .tick span{padding:0 22px;position:relative}
 .tick span::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--eu)}
-.ticker:hover .tick,.ticker.paused .tick{animation-play-state:paused}
+.ticker.paused .tick{animation-play-state:paused}@media(hover:hover){.ticker:hover .tick{animation-play-state:paused}}
 @keyframes tick{to{transform:translateX(-50%)}}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -376,6 +376,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 @media(min-width:901px){.dgrid{align-items:stretch;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
 @media(min-width:901px){.xp>div:first-child{position:sticky;top:96px;align-self:start}}
 /* v9 mobile */
+.pop[hidden],.pop.hasph[hidden]{display:none}
 .pop:focus:not(:focus-visible){outline:none}
 .tickwrap{-webkit-mask-image:none;mask-image:none;position:relative}
 .tickrow{position:relative}
@@ -813,7 +814,7 @@ tabs.innerHTML=REG.map((r,i)=>`<button class="rtab" data-i="${i}" aria-pressed="
 tabs.insertAdjacentHTML('afterbegin','<i class="rpill" aria-hidden="true"></i>');
 const pill=tabs.firstElementChild;
 function movePill(){const b=tabs.querySelectorAll('.rtab')[active];if(!b||!b.offsetWidth)return;pill.style.left=b.offsetLeft+'px';pill.style.top=b.offsetTop+'px';pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px';if(!pill.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>pill.classList.add('ready')))}
-function paintTabs(){tabs.querySelectorAll('.rtab').forEach((b,i)=>b.setAttribute('aria-pressed',i===active));movePill()}
+function paintTabs(){tabs.querySelectorAll('.rtab').forEach((b,i)=>b.setAttribute('aria-pressed',i===active));movePill();const c=tabs.querySelectorAll('.rtab')[active];if(c&&tabs.scrollWidth>tabs.clientWidth+2)tabs.scrollTo({left:c.offsetLeft-(tabs.clientWidth-c.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
 const pillRO=new ResizeObserver(movePill);pillRO.observe(tabs);tabs.querySelectorAll('.rtab').forEach(b=>pillRO.observe(b));movePill();
 tabs.addEventListener('click',e=>{const b=e.target.closest('.rtab');if(!b)return;userTook();closePop();fly(+b.dataset.i,true)});
 function startAuto(){clearInterval(timer);timer=null;if(reduce||offv)return;timer=setInterval(()=>fly((active+1)%REG.length),6500)}
