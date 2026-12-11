@@ -161,9 +161,9 @@ a{color:var(--water)}
 .cnt{font:600 13px Overpass,sans-serif;color:var(--soft);padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
 .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--con);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:600 20px Overpass,sans-serif}
 .arrow:disabled{opacity:.35;cursor:default}
-.track{--fl:0px;--fr:28px;display:flex;align-items:stretch;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 6px 14px;margin:0 -6px;scroll-padding-inline:6px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.track{display:flex;align-items:stretch;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 6px 14px;margin:0 -6px;scroll-padding-inline:6px;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.track.ms{--fl:28px}.track.me{--fr:0px}
+
 .prog{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:2px}
 .prog[hidden]{display:none}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--na),var(--eu),var(--in));clip-path:inset(0 100% 0 0);transition:clip-path .4s var(--ease)}
@@ -979,7 +979,7 @@ addEventListener('load',()=>{const go=()=>rows.querySelectorAll('.card img[loadi
 const seenIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('seen');seenIO.unobserve(en.target)}}),{threshold:.2});
 rows.querySelectorAll('.row').forEach(r=>{
  const tr=r.querySelector('.track'),[pv,nx]=r.querySelectorAll('.arrow'),pg=r.querySelector('.prog'),fill=pg.firstElementChild;
- const upd=()=>{pv.disabled=tr.scrollLeft<8;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8;tr.classList.toggle('ms',!pv.disabled);tr.classList.toggle('me',nx.disabled);
+ const upd=()=>{pv.disabled=tr.scrollLeft<8;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8;
   const over=tr.scrollWidth>tr.clientWidth+2;pg.hidden=!over;
   if(over)fill.style.clipPath=`inset(0 ${(100-(tr.scrollLeft+tr.clientWidth)/tr.scrollWidth*100).toFixed(1)}% 0 0)`};
  const go=d=>tr.scrollBy({left:d*tr.clientWidth*.85,behavior:reduce?'auto':'smooth'});
