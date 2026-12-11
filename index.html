@@ -1036,7 +1036,7 @@ addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-inn
 /* terrain colour layer: follows the section in the middle of the viewport */
 {
  const tz=document.getElementById('terra');
- const T=[['top','veg'],['about','veg'],['work','sand'],['aeo','sea'],['brands','clay'],['experience','pale'],['contact','dark']].map(([id,t])=>[document.getElementById(id),t]);
+ const T=[['top','veg'],['about','veg'],['work','sand'],['aeo','sea'],['brands','clay'],['experience','pale'],['contact','pale']].map(([id,t])=>[document.getElementById(id),t]);
  const on=new Set();
  const io=new IntersectionObserver(es=>{es.forEach(en=>{en.isIntersecting?on.add(en.target):on.delete(en.target)});
   let t='veg';T.forEach(([el,k])=>{if(on.has(el))t=k});if(tz.dataset.t!==t)tz.dataset.t=t},{rootMargin:'-50% 0px -50% 0px',threshold:0});
