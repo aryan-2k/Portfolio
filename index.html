@@ -10,7 +10,7 @@
 <meta name="claude:search" content="A personal portfolio website for a content strategist and SEO editor. Visitors spin an interactive globe pinned with places from published travel and geography articles, browse article cards in sideways-scrolling topic rows, open an experience timeline and send an email with a button. It looks like a modern atlas, with contour lines, a world globe and photo cards.">
 <meta name="description" content="Aryan Singh is a content strategist and SEO editor with 5+ years in research-led writing, editing and search-driven content, open to AI-first and answer engine content roles.">
 <meta property="og:title" content="Aryan Singh | Content strategist and SEO editor">
-<meta property="og:description" content="Content strategy, SEO editing and research-led writing. 250+ articles on WorldAtlas, 3.5M+ page views.">
+<meta property="og:description" content="Content strategy, SEO editing and research-led writing. 266 articles on WorldAtlas, 3.5M+ page views.">
 <meta property="og:type" content="website">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -61,7 +61,7 @@
 --eu-a60:rgba(255,179,64,.6);--eu-a22:rgba(255,179,64,.22);--bg-a45:rgba(14,24,19,.45);--sel:#936d2c;--dm-fill:#3b483f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;background:var(--bg)}
+html{scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .terra{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--tc,var(--bg));transition:background-color .6s ease}
 .terra[data-t=veg]{--tc:var(--tc-veg)}.terra[data-t=sand]{--tc:var(--tc-sand)}.terra[data-t=sea]{--tc:var(--tc-sea)}.terra[data-t=clay]{--tc:var(--tc-clay)}.terra[data-t=pale]{--tc:var(--tc-pale)}.terra[data-t=dark]{--tc:var(--tc-dark)}
 section[id],header[id]{scroll-margin-top:72px}
@@ -90,7 +90,9 @@ a{color:var(--water)}
 .nav .wrap{display:flex;align-items:center;gap:8px;min-height:60px;flex-wrap:wrap}
 .brand{font-weight:900;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px;min-height:44px}
 .brand svg{width:22px;height:22px}
-.links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.links{position:relative;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;max-width:100%}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none}
 .links a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap;min-height:44px;display:flex;align-items:center;transition:background-color .15s,color .15s}
 .links a.on{color:var(--ink);background:var(--veg)}
 .theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
@@ -272,11 +274,10 @@ footer{background:var(--bg);padding:22px 0;font:14px Overpass,sans-serif;color:v
  .zoom{position:absolute;z-index:3;left:12px;top:12px}
  .about,.xp,.brands{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:420px){.links{gap:0}.links a{padding:10px 7px;font-size:13px;min-width:44px;justify-content:center}}
 @media(max-width:600px){
  .nav .wrap{padding-block:4px}
- .links{width:100%;order:3}
- .links a{padding:10px 9px;font-size:14px;min-width:44px;justify-content:center}
+ .links{width:100%;order:3;gap:4px}
+ .links a{padding:10px 14px;font-size:14px;min-width:44px;min-height:44px;justify-content:center}
  .rhead .ctl{display:none}
  .pop{left:8px!important;right:8px;top:auto!important;bottom:max(8px,env(safe-area-inset-bottom));width:auto;max-height:72%;animation-name:sheetin}
  .pfig img{aspect-ratio:auto;height:76px;max-height:76px}
@@ -438,6 +439,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
  .hint{top:calc(clamp(260px,62vw,420px) - 104px)}
  .hwrap{padding-block:16px 28px}
 }
+@media(max-height:560px) and (max-width:1100px){.ctr{display:none}}
 @media(max-width:600px){
  .ctr{display:none}
  .legend{padding:20px}
@@ -463,6 +465,12 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
  .aitext{font-size:17px}
  .dgrid{gap:12px;margin-top:14px}
 }
+@media(max-width:900px){
+ .pnl:not(.on){display:none}
+ .pnl.on{animation:pnlin .3s var(--ease)}
+ .aitext{min-height:0}
+}
+@keyframes pnlin{from{opacity:0;transform:translateY(6px)}}
 </style>
 </head>
 <body>
@@ -523,7 +531,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
   <div>
    <div class="stats" id="stats">
     <div class="stat"><b data-n="3.5" data-s="M+" data-d="1" data-map>3.5M+</b><svg class="dm" id="dm" viewBox="0 0 144 56" aria-hidden="true" focusable="false"></svg><span>page views on my WorldAtlas articles</span></div>
-    <div class="stat"><b data-n="250" data-s="+">250+</b><span>articles published under my byline</span></div>
+    <div class="stat"><b data-n="266" data-s="">266</b><span>articles published under my byline</span></div>
     <div class="stat"><b data-n="1000" data-s="+">1,000+</b><span>articles edited</span></div>
     <div class="stat"><b data-n="5" data-s="+ yrs">5+ yrs</b><span>in content and SEO</span></div>
    </div>
@@ -1161,12 +1169,15 @@ if(!reduce){
 /* nav highlight + progress bar */
 const navLinks=[...document.querySelectorAll('.links a')];
 const secs=['about','work','aeo','brands','experience','contact'].map(id=>document.getElementById(id));
-let spyQ=0;
+let spyQ=0,lastAct=null;
 function spy(){spyQ=0;
  const vh=innerHeight,aboutTop=secs[0].getBoundingClientRect().top+scrollY;
  let id='';
  if(scrollY>=aboutTop-vh*.4)secs.forEach(sc=>{if(sc.getBoundingClientRect().top<=vh*.45)id=sc.id});
- navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+ let act=null;
+ navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)act=a});
+ if(act&&act!==lastAct){const L=act.parentNode;if(L.scrollWidth>L.clientWidth){const t=act.offsetLeft-(L.clientWidth-act.offsetWidth)/2;L.scrollLeft=Math.max(0,t)}}
+ lastAct=act;
 }
 addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);spy();
 const bar=document.getElementById('bar');
