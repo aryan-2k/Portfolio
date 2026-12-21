@@ -388,7 +388,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 .btn.mag:not(.ghost){transition:transform .2s var(--ease),border-color .25s var(--ease),color .3s var(--ease),translate .12s linear}
 }
 @media(max-width:900px){
- .ctr{position:static;order:2;margin:10px auto 0;justify-self:center}
+ .ctr{top:12px;right:12px}
  .hint{left:16px;right:16px;bottom:auto;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px)}
  .surp{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
  .dgrid{grid-template-columns:minmax(0,1fr)}
@@ -411,13 +411,15 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 .brandc:hover{transform:translateY(-2px)}
 .hdc:hover::after{transform:translate(-10px,10px) rotate(4deg)}
 .wl:hover::after{transform:translate(-10px,-8px) rotate(-5deg)}
-.contact .btn.ghost:hover{color:var(--contact-hover);border-color:var(--btn-sw)}
+.contact .btn.ghost:hover{color:var(--contact-ink);border-color:var(--btn-sw)}
 }
 /* v9 launch polish */
 :root{--max:1440px}
 .band{padding:clamp(48px,6vw,88px) 0}
-.shead{display:grid;gap:12px 48px}
-@media(min-width:901px){.shead{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end}.shead .lead{margin:0 0 6px;justify-self:end;max-width:46ch}}
+.shead{display:grid;gap:12px clamp(28px,5vw,72px)}
+.shead .lead{margin:4px 0 0}
+.shead+.topics{margin-top:28px}
+@media(min-width:901px){.shead{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;align-items:last baseline}.shead .lead{margin:0;max-width:46ch}}
 @media(min-width:901px){.about{align-items:stretch}.about>div:last-child{display:flex;flex-direction:column}.stats{flex:1;grid-auto-rows:1fr}}
 .stat{display:flex;flex-direction:column}
 .stat{justify-content:center}
@@ -466,6 +468,7 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 }
 @media(max-width:900px) and (max-height:500px){.hero{--gh:min(clamp(260px,62vw,420px),calc(100vh - 120px));--gh:min(clamp(260px,62vw,420px),calc(100svh - 120px))}}
 @media(max-height:560px) and (max-width:1100px){.ctr{display:none}}
+@media(min-width:901px) and (max-width:1000px){.hint{display:none}}
 @media(max-width:600px){
  .ctr{display:none}
  .legend{padding:20px}
@@ -513,14 +516,15 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
 .tseg .segp{transition:left .4s var(--ease),width .4s var(--ease)}
 .tseg button{position:relative;z-index:1;min-height:44px;padding:0 4px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1.2 Overpass,sans-serif;transition:color .3s var(--ease)}
 .tseg button[aria-pressed=true]{color:var(--bg)}
-.tfl{position:fixed;z-index:44;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;max-width:calc(100% - 32px);padding:3px;border:1px solid var(--con);border-radius:999px;background:var(--card);color:var(--ink);box-shadow:var(--sh);visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s}
-.tfl.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
-.tfl button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1.2 Overpass,sans-serif}
-.tfl>button{padding:0 14px}.tfl>button svg{flex:none;color:var(--mark)}
-.tfl.open>button{padding:0}.tfl.open>button span{display:none}
-.tfl [role=group]{display:flex}.tfl [role=group][hidden]{display:none}
-.tfl [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-footer{padding-bottom:86px}
+.tbtn{flex:none;order:3;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 14px/1.2 Overpass,sans-serif}
+.tbtn svg{flex:none;color:var(--mark)}.tbtn span{display:none}
+.tbtn.live{background:var(--ink);border-color:var(--ink);color:var(--bg)}.tbtn.live svg{color:inherit}
+@media(min-width:1100px){.tbtn{padding:0 14px}.tbtn span{display:inline}}
+@media(max-width:600px){.tbtn{order:0}}
+.tpop{position:absolute;top:calc(100% + 8px);right:var(--g);display:flex;padding:3px;border:1px solid var(--con);border-radius:999px;background:var(--card);box-shadow:var(--sh)}
+.tpop[hidden]{display:none}
+.tpop button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1.2 Overpass,sans-serif}
+.tpop [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ed-d{text-decoration:none;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 56%/0 max(2px,.07em)}
 .ed-i{color:var(--mark);text-decoration:underline solid var(--mark);text-decoration-thickness:2px;text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}
 .ed-i.set{color:inherit;text-decoration-color:transparent}
@@ -530,12 +534,12 @@ footer{padding-bottom:86px}
 .ed-caret.card{--mark:#ffd166;--flag:#13201a}
 .ed-caret[hidden]{display:none}
 .amn{position:relative;top:-9px;overflow:hidden}
-.amn>div{display:inline-flex;align-items:flex-start;gap:7px;margin:2px 2px 3px;padding:4px 11px 4px 9px;border:1px solid var(--line);border-left:3px solid var(--mark);border-radius:4px;background:var(--card);color:var(--mark);font:600 14px/1.35 Overpass,sans-serif;transform:rotate(-.6deg)}
+.amn>div{display:inline-flex;align-items:flex-start;gap:7px;margin:2px 2px 9px;padding:4px 11px 4px 9px;border:1px solid var(--line);border-left:3px solid var(--mark);border-radius:4px;background:var(--card);color:var(--mark);font:600 14px/1.35 Overpass,sans-serif;transform:rotate(-.6deg)}
 .amn svg{flex:none;margin-top:2px}
-.amn+p{margin-top:0}.contact .amn+.btns{margin-top:5px!important}
+.amn+p{margin-top:0}.contact .amn+.btns{margin-top:0!important}
 .edfade{animation:edfade .3s ease}
 @keyframes edfade{from{opacity:.15}}
-@media(max-width:360px){.tonebox .tseg button,.tfl [role=group] button{font-size:13px}.tfl [role=group] button{padding:0 6px}}
+@media(max-width:360px){.tonebox .tseg button{font-size:13px}.legend h1{font-size:32px}.me{width:64px}}
 </style>
 </head>
 <body>
@@ -1417,13 +1421,15 @@ const setTone=(()=>{
  const make=(tag,cls,t)=>{const e=document.createElement(tag);e.className=cls;if(t!=null)e.textContent=t;return e};
  const height=e=>e.getBoundingClientRect().height;
  const top=()=>Math.max(0,nav.getBoundingClientRect().bottom);
- let tone=0,job=null,lastScroll=-1e4,waitT=0,frame=0;
+ let tone=0,job=null,lastScroll=-1e4,waitT=0;
  const caret=make('div','ed-caret'),sr=make('div','sr');
  caret.hidden=true;caret.setAttribute('aria-hidden','true');sr.setAttribute('aria-live','polite');
- const fl=make('div','tfl');
- fl.innerHTML=`<button type="button" aria-expanded="false" aria-controls="toneFlG">${PEN}<span>Edit tone</span></button><div id="toneFlG" role="group" aria-label="Page tone" hidden>${NAMES.map((n,i)=>`<button type="button" data-tone="${i}" aria-pressed="${!i}">${n}</button>`).join('')}</div>`;
- document.body.append(caret,sr,fl);box.hidden=false;
- const flb=fl.firstChild,flg=fl.lastChild,pill=box.querySelector('.segp');
+ const tbtn=make('button','tbtn'),pop=make('div','tpop');
+ tbtn.type='button';tbtn.setAttribute('aria-expanded','false');tbtn.setAttribute('aria-controls','tonePop');tbtn.innerHTML=PEN+'<span></span>';
+ pop.id='tonePop';pop.hidden=true;pop.setAttribute('role','group');pop.setAttribute('aria-label','Page tone');
+ pop.innerHTML=NAMES.map((n,i)=>`<button type="button" data-tone="${i}" aria-pressed="${!i}">${n}</button>`).join('');
+ nav.querySelector('.theme').before(tbtn);nav.append(pop);document.body.append(caret,sr);box.hidden=false;
+ const pill=box.querySelector('.segp');
 
  const where=b=>{const r=b.el.getBoundingClientRect();return r.bottom<=top()?-1:r.top>=innerHeight-24?1:0};
  /* change things above the reader without moving what they are looking at */
@@ -1537,7 +1543,8 @@ const setTone=(()=>{
  }
  function paint(){
   document.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tone===tone));
-  flb.lastElementChild.textContent=tone?'Tone: '+NAMES[tone]:'Edit tone';
+  tbtn.lastElementChild.textContent=tone?NAMES[tone]:'Edit tone';tbtn.classList.toggle('live',!!tone);
+  tbtn.setAttribute('aria-label',tone?'Page tone: '+NAMES[tone]:'Edit tone');
   const on=box.querySelector('[aria-pressed=true]');pill.style.left=on.offsetLeft+'px';pill.style.width=on.offsetWidth+'px';
  }
  function set(t){
@@ -1552,24 +1559,27 @@ const setTone=(()=>{
   }
   pump();
  }
- /* floating control, shown once the hero one has scrolled out of sight above */
- const float=()=>{const on=box.getBoundingClientRect().bottom<top();if(!on&&!flg.hidden)open(false);fl.classList.toggle('on',on)};
- function open(o){
-  flg.hidden=!o;fl.classList.toggle('open',o);flb.setAttribute('aria-expanded',o);
-  if(o)flb.setAttribute('aria-label','Close tone choices');else flb.removeAttribute('aria-label');
- }
- flb.addEventListener('click',()=>open(flg.hidden));
- flg.addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(!b)return;open(false);flb.focus({preventScroll:true});set(+b.dataset.tone)});
+ /* nav control: always within reach without covering the page */
+ const open=o=>{pop.hidden=!o;tbtn.setAttribute('aria-expanded',o)};
+ tbtn.addEventListener('click',()=>open(pop.hidden));
+ pop.addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(!b)return;open(false);tbtn.focus({preventScroll:true});set(+b.dataset.tone)});
+ paint();
  box.addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(b)set(+b.dataset.tone)});
- document.addEventListener('pointerdown',e=>{if(!flg.hidden&&!fl.contains(e.target))open(false)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!flg.hidden){open(false);flb.focus({preventScroll:true})}});
- new IntersectionObserver(float).observe(box);
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!tbtn.contains(e.target))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){open(false);tbtn.focus({preventScroll:true})}});
  new ResizeObserver(paint).observe(box);
- const moved=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;float()});if(!job&&(tone||B.some(b=>b.held)))later()};
+ const moved=()=>{if(!job&&(tone||B.some(b=>b.held)))later()};
  addEventListener('scroll',()=>{lastScroll=performance.now();moved()},{passive:true});
  addEventListener('resize',moved);
  return set;
 })();
+
+/* desktop hero: the buttons can wrap to two rows, so reserve whatever height they take */
+{
+ const hero=document.getElementById('top'),dock=hero.querySelector('.dock'),wrap=hero.querySelector('.hwrap'),mq=matchMedia('(min-width:901px)');
+ const fit=()=>{const d=mq.matches?dock.offsetHeight:0;wrap.style.paddingBottom=d?d+38+'px':'';hintEl.style.bottom=d?d+32+'px':''};
+ new ResizeObserver(fit).observe(dock);mq.addEventListener('change',fit);
+}
 
 /* quick menu */
 {
