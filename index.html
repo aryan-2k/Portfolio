@@ -503,6 +503,39 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
  .ai{min-height:0}
  .aitext{min-height:0}
 }
+/* tone switch: Aryan edits the copy in red pen */
+:root{--mark:var(--na)}.brandc{--mark:#ffd166}
+.tonebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tonebox[hidden]{display:none}
+.tonel{display:flex;align-items:center;gap:8px;font:600 15px/1.3 Overpass,sans-serif}
+.tonel svg{flex:none;color:var(--mark)}
+.seg.tseg{flex:1 1 270px;width:auto;margin:0;grid-template-columns:1fr 1fr 1.25fr}
+.tseg .segp{transition:left .4s var(--ease),width .4s var(--ease)}
+.tseg button{position:relative;z-index:1;min-height:44px;padding:0 4px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1.2 Overpass,sans-serif;transition:color .3s var(--ease)}
+.tseg button[aria-pressed=true]{color:var(--bg)}
+.tfl{position:fixed;z-index:44;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;max-width:calc(100% - 32px);padding:3px;border:1px solid var(--con);border-radius:999px;background:var(--card);color:var(--ink);box-shadow:var(--sh);visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+.tfl.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.tfl button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1.2 Overpass,sans-serif}
+.tfl>button{padding:0 14px}.tfl>button svg{flex:none;color:var(--mark)}
+.tfl.open>button{padding:0}.tfl.open>button span{display:none}
+.tfl [role=group]{display:flex}.tfl [role=group][hidden]{display:none}
+.tfl [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+footer{padding-bottom:86px}
+.ed-d{text-decoration:none;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 56%/0 max(2px,.07em)}
+.ed-i{color:var(--mark);text-decoration:underline solid var(--mark);text-decoration-thickness:2px;text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}
+.ed-i.set{color:inherit;text-decoration-color:transparent}
+.ed-caret{position:absolute;z-index:29;left:0;top:0;width:2px;margin-left:-1px;background:var(--mark);pointer-events:none;--flag:var(--bg)}
+.ed-caret::after{content:"Aryan";position:absolute;left:0;bottom:100%;padding:2px 7px;border-radius:4px 4px 4px 0;background:var(--mark);color:var(--flag);font:700 11px/1.4 Overpass,sans-serif;white-space:nowrap}
+.ed-caret.flip::after{left:auto;right:0;border-radius:4px 4px 0 4px}
+.ed-caret.card{--mark:#ffd166;--flag:#13201a}
+.ed-caret[hidden]{display:none}
+.amn{position:relative;top:-9px;overflow:hidden}
+.amn>div{display:inline-flex;align-items:flex-start;gap:7px;margin:2px 2px 3px;padding:4px 11px 4px 9px;border:1px solid var(--line);border-left:3px solid var(--mark);border-radius:4px;background:var(--card);color:var(--mark);font:600 14px/1.35 Overpass,sans-serif;transform:rotate(-.6deg)}
+.amn svg{flex:none;margin-top:2px}
+.amn+p{margin-top:0}.contact .amn+.btns{margin-top:5px!important}
+.edfade{animation:edfade .3s ease}
+@keyframes edfade{from{opacity:.15}}
+@media(max-width:360px){.tonebox .tseg button,.tfl [role=group] button{font-size:13px}.tfl [role=group] button{padding:0 6px}}
 </style>
 </head>
 <body>
@@ -533,6 +566,10 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opa
     <a class="btn" href="#work">See my work</a>
     <a class="btn ghost" href="#" data-mail>Email me</a>
     <a class="btn ghost" href="resume/Aryan-Singh-Resume.pdf" download="Aryan-Singh-Resume.pdf" target="_blank" rel="noopener" data-resume>Download resume</a>
+   </div>
+   <div class="tonebox" id="toneBox" hidden>
+    <span class="tonel" id="toneLab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3"/></svg>Watch me edit this page</span>
+    <div class="seg tseg" role="group" aria-labelledby="toneLab"><i class="segp" aria-hidden="true"></i><button type="button" data-tone="0" aria-pressed="true">Original</button><button type="button" data-tone="1" aria-pressed="false">Casual</button><button type="button" data-tone="2" aria-pressed="false">Professional</button></div>
    </div>
    <div class="note" aria-live="polite"></div>
   </div>
@@ -1353,6 +1390,187 @@ addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-inn
  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHl(b.dataset.k)});
 }
 
+/* tone editor: watch Aryan edit the copy. A segment is a string (same in all tones) or [original, casual, professional] */
+const setTone=(()=>{
+ const ED=[
+  {q:'.legend p',s:[['','Hey! ',''],["I've spent","I've spent",'I have'],' 5+ years ',['','','of experience in '],'writing, editing and planning ',['content that people actually search for','stuff people actually Google','content built around search intent'],'. ',['Every pin on this globe is a place','See all those pins? Every one is a place','Each pin on this globe marks a place'],' ',["I've","I've",'I have'],' researched and written about.'],
+   n:['','Say hello first, then talk like a person.','Contractions out. Name the skill.']},
+  {q:'#about h2',s:[['Research first, then the words','First I dig, then I write','Content grounded in research']]},
+  {q:'#about h2 + p',s:['I ',['love','love','specialise in'],' content, research and writing, ',["and I have a knack for marketing copy that still reads like a person wrote it","and I'm pretty good at marketing copy that doesn't sound like a robot wrote it",'including marketing copy that keeps a natural, human voice'],'. I joined WorldAtlas as a writer and ',['was promoted','got bumped up','was promoted'],' to editor after two years, where I managed editorial quality for a team of writers and ',['picked','picked','selected'],' SEO topics for Google Discover.'],
+   n:['','Drop the CV voice. The facts stay put.','Lead with the specialism. The facts stay put.']},
+  {q:'#about h2 + p + p',s:['I also ',['have hands-on experience using AI tools','use AI tools a lot','have hands-on experience using AI tools'],' to research, draft and edit at scale. ',['Away from the desk, I train',"When I'm not at my desk, I'm training",'Outside work, I train'],' for Hyrox and half marathons, ',['and rarely miss an F1 race or a big tennis match','or glued to an F1 race or a big tennis match','and follow Formula 1 and tennis closely'],'.']},
+  {q:'#work h2',s:[['Selected work',"Stuff I've written",'Published work']]},
+  {q:'#work .lead',s:['A ',["slice of what I've published on","little taste of what I've published on",'selection of my published work for'],' WorldAtlas. ',['Pick','Pick','Choose'],' a topic',[', then scroll sideways for more.',' and swipe through!',', then scroll sideways for more.']]},
+  {q:'#aeo .lead',s:['A ',['small illustration of','quick peek at','brief demonstration of'],' how I ',['shape','shape','structure'],' a section so search and AI answers can ',['lift it cleanly','grab it easily','cite it accurately'],'.']},
+  {q:'#brands .lead',s:[['Outside','Outside','Beyond'],' publishing, ',["I've run marketing for consumer brands from the ground up","I've also done marketing for consumer brands, right from scratch",'I have managed marketing for consumer brands from the ground up'],'.']},
+  {q:'.hdc p',s:[['A cloud-kitchen food brand I started and ran. I handled','My own cloud-kitchen food brand. I did a bit of everything:','A cloud-kitchen food brand I started and operated. I was responsible for'],' marketing, content, packaging, supply and sales, ',['','','both '],'online and on the ground.']},
+  {q:'.wl p',s:[['A community-led Indian sneaker brand built around events and meets',"An Indian sneaker brand that's all about its community, events and meets",'A community-led Indian sneaker brand built around events and meets'],'. I ',['helped','helped out','supported'],[' with',' with',''],' its marketing and content.']},
+  {q:'#contact h2',s:[['Have a content problem worth solving?',"Got a content problem? Let's fix it!",'Looking for a content strategist or editor?']]},
+  {q:'#contact h2 + p',s:[["I'm happy to talk","I'd love to chat",'I would welcome a conversation'],' about content strategy, SEO editing or AI-first content roles, ',['and about freelance projects too.','and freelance projects too. Do say hi!','as well as freelance projects.']],
+   n:['','End on a wave.','Full forms, polite close.']}
+ ];
+ const NAMES=['Original','Casual','Professional'],nav=document.querySelector('.nav'),box=document.getElementById('toneBox');
+ const PEN=box.querySelector('svg').outerHTML,MINIPEN=PEN.replace(/"18"/g,'"14"');
+ /* elements are cached up front: the margin notes change what the sibling selectors would match */
+ const B=ED.map(d=>({el:document.querySelector(d.q),s:d.s,n:d.n,shown:0,note:null,held:false}));
+ const text=(b,t)=>b.s.map(x=>typeof x==='string'?x:x[t]).join('');
+ const make=(tag,cls,t)=>{const e=document.createElement(tag);e.className=cls;if(t!=null)e.textContent=t;return e};
+ const height=e=>e.getBoundingClientRect().height;
+ const top=()=>Math.max(0,nav.getBoundingClientRect().bottom);
+ let tone=0,job=null,lastScroll=-1e4,waitT=0,frame=0;
+ const caret=make('div','ed-caret'),sr=make('div','sr');
+ caret.hidden=true;caret.setAttribute('aria-hidden','true');sr.setAttribute('aria-live','polite');
+ const fl=make('div','tfl');
+ fl.innerHTML=`<button type="button" aria-expanded="false" aria-controls="toneFlG">${PEN}<span>Edit tone</span></button><div id="toneFlG" role="group" aria-label="Page tone" hidden>${NAMES.map((n,i)=>`<button type="button" data-tone="${i}" aria-pressed="${!i}">${n}</button>`).join('')}</div>`;
+ document.body.append(caret,sr,fl);box.hidden=false;
+ const flb=fl.firstChild,flg=fl.lastChild,pill=box.querySelector('.segp');
+
+ const where=b=>{const r=b.el.getBoundingClientRect();return r.bottom<=top()?-1:r.top>=innerHeight-24?1:0};
+ /* change things above the reader without moving what they are looking at */
+ function keep(fn){
+  const t=top();let a=null,y=0;
+  for(const e of document.querySelectorAll('main h2,main h3,main p,main li,main summary,main .stat,footer')){const r=e.getBoundingClientRect();if(r.height&&r.top>=t&&r.top<innerHeight){a=e;y=r.top;break}}
+  fn();
+  if(a&&scrollY>0){const d=a.getBoundingClientRect().top-y;if(Math.abs(d)>.5)scrollBy({top:d,behavior:'instant'})}
+ }
+ function setNote(b,t){
+  const m=b.n&&b.n[t];
+  if(!m){if(b.note)b.note.remove();b.note=null;return}
+  if(!b.note){b.note=make('div','amn');b.el.after(b.note)}
+  b.note.innerHTML=`<div>${MINIPEN}<span><span class="sr">Aryan's note: </span>${esc(m)}</span></div>`;b.note.style.height='';
+ }
+ function plain(b,t){
+  b.el.classList.remove('pre');b.el.textContent=text(b,t);b.el.style.textWrap=b.el.style.height='';
+  b.shown=t;b.held=false;setNote(b,t);
+ }
+ /* where the caret sits: just after character k of a text node */
+ function spot(n,k){
+  const r=document.createRange();r.setStart(n,Math.max(0,k-1));r.setEnd(n,Math.max(1,k));
+  const l=r.getClientRects(),c=l[k?l.length-1:0];
+  return c&&{x:(k?c.right:c.left)+scrollX,y:c.top+scrollY,h:c.height};
+ }
+ function put(s){
+  if(!s)return;
+  caret.style.transform=`translate(${s.x}px,${s.y}px)`;caret.style.height=s.h+'px';caret.hidden=false;
+  caret.classList.toggle('flip',s.x-scrollX>document.documentElement.clientWidth-56);
+ }
+ function run(b,waiting){
+  const el=b.el,from=b.shown,to=tone,h0=height(el),n0=b.note?height(b.note):0;
+  el.classList.remove('pre');el.textContent=text(b,to);el.style.textWrap=el.style.height='';
+  const hF=height(el);
+  if(b.n&&b.n[to])setNote(b,to);
+  const note=b.note,n1=b.n&&b.n[to]?note.scrollHeight:0;
+  /* build the marked-up state: old words, then new words */
+  el.textContent='';el.style.textWrap='wrap';
+  const ch=[];
+  b.s.forEach(x=>{
+   if(typeof x==='string'||x[from]===x[to]){el.append(typeof x==='string'?x:x[to]);return}
+   const c={old:x[from],now:x[to],d:null,i:null,before:el.lastChild};
+   if(c.old){c.d=make('del','ed-d',c.old);el.append(c.d)}
+   if(c.now){c.i=make('ins','ed-i',c.now);if(c.old&&!/\s$/.test(c.old)){el.append(make('wbr',''));c.gap=true}el.append(c.i)}
+   ch.push(c);
+  });
+  const hM=Math.max(height(el),h0);
+  ch.forEach(c=>{if(c.i)c.i.textContent=''});
+  el.style.height=h0+'px';if(note)note.style.height=n0+'px';
+  const total=180+ch.reduce((a,c)=>a+90+(c.old?220:0)+22*c.now.length,0)+800+300;
+  const k=Math.min(1,3500/total)/Math.min(2.2,1+.35*(waiting-1));
+  const ease=p=>1-Math.pow(1-p,3),steps=[],add=(d,f)=>steps.push({d:d*k,f});
+  let at=null,last=null;
+  caret.classList.toggle('card',!!el.closest('.brandc'));caret.style.opacity=1;
+  add(180,p=>{const e=ease(p);el.style.height=h0+(hM-h0)*e+'px';if(note)note.style.height=n0+(n1-n0)*e+'px'});
+  ch.forEach(c=>{
+   /* glide to the next change */
+   add(90,p=>{
+    let s=null;
+    if(c.d)s=spot(c.d.firstChild,0);
+    else if(c.before){const n=c.before.nodeType===3?c.before:c.before.lastChild;if(n&&n.length)s=spot(n,n.length)}
+    if(!s){const r=el.getBoundingClientRect();s={x:r.left+scrollX,y:r.top+scrollY,h:parseFloat(getComputedStyle(el).lineHeight)||20}}
+    if(!at)at=last||s;
+    const e=ease(p);put({x:at.x+(s.x-at.x)*e,y:at.y+(s.y-at.y)*e,h:s.h});
+    if(p===1){last=s;at=null}
+   });
+   if(c.d)add(220,p=>{c.d.style.backgroundSize=p*100+'% max(2px,.07em)';const s=spot(c.d.firstChild,Math.round(p*c.old.length));if(s){put(s);last=s}});
+   if(c.i)add(22*c.now.length,p=>{if(c.gap)c.i.style.marginLeft='.25em';const n=Math.round(p*c.now.length);c.i.textContent=c.now.slice(0,n);if(n){const s=spot(c.i.firstChild,n);if(s){put(s);last=s}}});
+  });
+  add(800,()=>{});
+  add(300,p=>{
+   const e=ease(p);caret.style.opacity=1-p;
+   ch.forEach(c=>{if(c.d){c.d.style.fontSize=1-e+'em';c.d.style.opacity=1-e}if(c.i){c.i.classList.add('set');if(c.gap)c.i.style.marginLeft=.25*(1-e)+'em'}});
+   el.style.height=hM+(hF-hM)*e+'px';
+  });
+  let i=0,t0=performance.now();
+  job={b,to,raf:0};
+  const tick=()=>{
+   const r=el.getBoundingClientRect();
+   if(r.bottom<=top()||r.top>=innerHeight){leave();return}
+   const now=performance.now();
+   while(i<steps.length){const s=steps[i],p=s.d?Math.max(0,Math.min(1,(now-t0)/s.d)):1;s.f(p);if(p<1)break;i++;t0+=s.d}
+   if(i<steps.length){job.raf=requestAnimationFrame(tick);return}
+   stop();later();
+  };
+  tick();
+ }
+ /* end the running edit as exact plain text */
+ function stop(){
+  if(!job)return;
+  cancelAnimationFrame(job.raf);const{b,to}=job;job=null;caret.hidden=true;plain(b,to);
+ }
+ /* the block scrolled away mid-edit */
+ function leave(){
+  const b=job.b,above=b.el.getBoundingClientRect().top<top(),h=b.el.style.height;
+  if(above&&performance.now()-lastScroll<120){stop();b.el.style.height=h;b.held=true}   /* release the height once scrolling ends */
+  else if(above)keep(stop);
+  else stop();
+  later();
+ }
+ const later=()=>{clearTimeout(waitT);waitT=setTimeout(pump,120)};
+ /* one queue, one caret: visible blocks in page order; blocks already passed switch quietly */
+ function pump(){
+  clearTimeout(waitT);
+  if(job)return;
+  if(performance.now()-lastScroll<120){later();return}
+  const past=B.filter(b=>b.held||(b.shown!==tone&&where(b)<0));
+  if(past.length)keep(()=>past.forEach(b=>plain(b,where(b)<0?tone:b.shown)));
+  const q=B.filter(b=>b.shown!==tone&&where(b)===0);
+  if(q.length)run(q[0],q.length);
+ }
+ function paint(){
+  document.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tone===tone));
+  flb.lastElementChild.textContent=tone?'Tone: '+NAMES[tone]:'Edit tone';
+  const on=box.querySelector('[aria-pressed=true]');pill.style.left=on.offsetLeft+'px';pill.style.width=on.offsetWidth+'px';
+ }
+ function set(t){
+  if(t===tone)return;
+  document.documentElement.style.overflowAnchor='none';
+  stop();tone=t;paint();
+  sr.textContent=t?`Page copy edited to ${NAMES[t]}.`:'Original copy restored.';
+  if(!t||reduce){
+   const c=B.filter(b=>b.held||b.shown!==t);
+   keep(()=>c.forEach(b=>{plain(b,t);if(!reduce){b.el.classList.remove('edfade');void b.el.offsetWidth;b.el.classList.add('edfade')}}));
+   return;
+  }
+  pump();
+ }
+ /* floating control, shown once the hero one has scrolled out of sight above */
+ const float=()=>{const on=box.getBoundingClientRect().bottom<top();if(!on&&!flg.hidden)open(false);fl.classList.toggle('on',on)};
+ function open(o){
+  flg.hidden=!o;fl.classList.toggle('open',o);flb.setAttribute('aria-expanded',o);
+  if(o)flb.setAttribute('aria-label','Close tone choices');else flb.removeAttribute('aria-label');
+ }
+ flb.addEventListener('click',()=>open(flg.hidden));
+ flg.addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(!b)return;open(false);flb.focus({preventScroll:true});set(+b.dataset.tone)});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(b)set(+b.dataset.tone)});
+ document.addEventListener('pointerdown',e=>{if(!flg.hidden&&!fl.contains(e.target))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!flg.hidden){open(false);flb.focus({preventScroll:true})}});
+ new IntersectionObserver(float).observe(box);
+ new ResizeObserver(paint).observe(box);
+ const moved=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;float()});if(!job&&(tone||B.some(b=>b.held)))later()};
+ addEventListener('scroll',()=>{lastScroll=performance.now();moved()},{passive:true});
+ addEventListener('resize',moved);
+ return set;
+})();
+
 /* quick menu */
 {
  const dlg=document.getElementById('cmd'),inp=document.getElementById('cmdIn'),list=document.getElementById('cmdList'),st=document.getElementById('cmdSt'),btn=document.getElementById('cmdBtn');
@@ -1368,6 +1586,9 @@ addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-inn
   {l:'Contact',h:'Section',run:go('contact')},
   {l:'Surprise me',h:'Globe',run:()=>{close();scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(()=>surprise(false),reduce?0:250)}},
   {l:'Switch theme',h:'Action',run:()=>{close();requestAnimationFrame(()=>toggleTheme(true))}},
+  {l:'Edit page to Casual',h:'Tone',run:()=>{close();setTone(1)}},
+  {l:'Edit page to Professional',h:'Tone',run:()=>{close();setTone(2)}},
+  {l:'Restore original copy',h:'Tone',run:()=>{close();setTone(0)}},
   {l:'Email me',h:'Action',run:()=>{close();document.querySelector('[data-mail]').click()}},
   {l:'Copy email address',h:'Action',keep:true,run:()=>{const b=document.querySelector('[data-copy]');b.click();setTimeout(()=>{status(b.closest('.wrap').querySelector('.note').textContent||'Copied.');setTimeout(close,1400)},200)}},
   {l:'Open LinkedIn',h:'Link',run:()=>{close();document.querySelector('a[href*="linkedin.com"]').click()}},
